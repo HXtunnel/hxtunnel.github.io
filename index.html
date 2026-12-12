@@ -25,22 +25,18 @@
 <script>
 const SERVERS = [
     "https://fedora.tail05913c.ts.net/",
-    //"https://your-second-server.example.com/"
 ];
 
 async function tryServer(url) {
     try {
-        const response = await fetch(url, {
+        await fetch(url, {
             method: "GET",
+            mode: "no-cors",
             cache: "no-store"
         });
 
-        if (!response.ok) {
-            throw new Error("Server returned " + response.status);
-        }
-
         return true;
-    } catch {
+    } catch (error) {
         return false;
     }
 }
@@ -53,7 +49,6 @@ async function findServer() {
         if (await tryServer(server)) {
             document.getElementById("loading").style.display = "none";
             document.getElementById("offline").style.display = "none";
-
 
             const iframe = document.getElementById("site");
             iframe.src = server;
