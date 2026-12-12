@@ -1,78 +1,62 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="./favicon.png">
-    <link rel="shortcut icon" href="./favicon.png">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>HX TUNNEL</title>
 
-    <link rel="stylesheet" href="./style.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: #101010;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        #loading {
+            text-align: center;
+        }
+
+        .loader {
+            width: 35px;
+            height: 35px;
+            border: 3px solid #333;
+            border-top-color: #812eff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 18px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<div id="loading">
-    Checking server...
-</div>
+    <div id="loading">
+        <div class="loader"></div>
+        <h3>Connecting to HXBot...</h3>
+        <p>Redirecting you to the server.</p>
+    </div>
 
-<div id="offline">
-    <h1>Unfortunately HX TUNNEL Is currently <br> Offline</h1>
-</div>
+    <script>
+        const SERVER = "https://fedora.tail05913c.ts.net/";
 
-<iframe id="site" hidden></iframe>
+        window.location.replace(SERVER);
+    </script>
 
-<script>
-const SERVERS = [
-    "https://fedora.tail05913c.ts.net/",
-];
-
-async function tryServer(url) {
-    try {
-        await fetch(url, {
-            method: "GET",
-            mode: "no-cors",
-            cache: "no-store"
-        });
-
-        return true;
-    } catch (error) {
-        return false;
-    }
-}
-
-async function findServer() {
-    document.getElementById("loading").textContent =
-        "Finding available server...";
-
-    for (const server of SERVERS) {
-        if (await tryServer(server)) {
-            document.getElementById("loading").style.display = "none";
-            document.getElementById("offline").style.display = "none";
-
-            const iframe = document.getElementById("site");
-            iframe.src = server;
-            iframe.hidden = false;
-
-            return true;
-        }
-    }
-
-    document.getElementById("loading").style.display = "none";
-    document.getElementById("offline").style.display = "flex";
-
-    return false;
-}
-
-async function checkUntilOnline() {
-    const online = await findServer();
-
-    if (!online) {
-        setTimeout(checkUntilOnline, 5000);
-    }
-}
-
-checkUntilOnline();
-</script>
 </body>
 </html>
